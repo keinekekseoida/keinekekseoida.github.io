@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4a35">
+  <meta name="description" content="Nur kurz Milch holen. Und überall Weihnachtskekse! Ein putziges 3D-Supermarktspiel mit österreichischem Schmäh.">
+  <title>Keine Kekse, Oida! · Nur kurz Milch holen.</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bowlbyone-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="Keine Kekse, Oida! Startseite">
+        <img src="favicon.svg" width="52" height="52" alt="Ein lächelnder Keks">
+        <div><h1>Keine Kekse, Oida!</h1><p>Nur kurz Milch holen.</p></div>
+      </a>
+      <div class="edition"><span class="tiny-star">✦</span> Der ganz normale Adventswahnsinn.</div>
+      <div class="header-tools">
+        <button id="sound" class="icon-button" aria-label="Ton ausschalten" aria-pressed="true" title="Ton ausschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg></button>
+        <button id="pause" class="icon-button" aria-label="Spiel pausieren" title="Pause (P)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      </div>
+    </header>
+
+    <section class="stage" id="stage" aria-label="3D-Supermarkt">
+      <canvas id="game" tabindex="0" aria-label="Spielfeld. Mit WASD gehen, Maus zum Umschauen, E zum Mitnehmen im Vorbeigehen, Klick zum gezielten Einpacken, Shift zum Flitzen. P pausiert."></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="hud" class="hud" hidden>
+        <div class="shopping-note"><span class="eyebrow">NUR DAS BRAUCH MA.</span><h2>Dein Einkaufszettel</h2><ul id="shopping-list"></ul></div>
+        <div class="run-stats"><div class="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 2M9 2h6"/></svg><span id="time">1:40</span></div><div class="basket-stat"><span id="cookie-count">0 / 3</span><span>Kekspackerl</span></div><div class="calories"><b id="calories">0</b> Keks-kcal*</div><div class="energy"><span id="energy-label">Puste zum Flitzen</span><div><i id="energy-fill"></i></div></div></div>
+        <div class="temptation" id="temptation"><div><span id="temptation-label">Ganz entspannt.</span><b id="temptation-value">0 %</b></div><div class="temptation-track"><i id="temptation-fill"></i></div></div>
+        <div class="next-stop"><span>NÄCHSTER STOPP</span><strong id="target">Äpfel</strong></div>
+        <div id="crosshair" class="crosshair" hidden aria-hidden="true">·</div>
+        <div id="pickup-hint" class="pickup-hint" hidden><strong id="pickup-name"></strong><span id="pickup-action">E zum Mitnehmen · ohne Zielen</span></div>
+      </div>
+
+      <aside id="map-panel" class="map-panel" hidden aria-label="Ladenplan"><div><b>Ladenplan</b><span id="map-season">Advent</span></div><canvas id="map" width="560" height="640" aria-label="Ladenplan mit deiner Position, Einkaufsliste und Kassa"></canvas><ol id="map-items" class="map-items" aria-label="Noch zu holen"></ol><p id="map-complete" class="map-complete" hidden>Alles da! Ab zur Kassa.</p><p class="map-key">● Du <span>● Einkauf</span> <span>■ Kassa</span></p></aside>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+      <aside id="conversation" class="conversation" hidden aria-live="polite"><small id="speaker-direction"></small><b id="question-copy"></b><span id="reply-copy"></span><small>Bei einem Griff: Q drücken oder weitergehen.</small></aside>
+      <button id="resist" class="resist-button" hidden><span><kbd>Q</kbd> Finger weg!</span><small id="resist-time"></small><i><b id="resist-progress"></b></i></button>
+      <div id="speech" class="speech" hidden>Nur schauen …</div>
+
+      <div id="menu" class="menu-layer">
+        <section class="intro-card" aria-labelledby="intro-title">
+          <div class="intro-scroll">
+          <div class="season-tag"><span>✦</span> EIN KLEINER ADVENTS-SPIESSRUTENLAUF</div>
+          <h2 id="intro-title">I brauch <br>kaane <span>Kekse.</span></h2>
+          <p class="intro-lead">Sagt er. Schiebt sein Wagerl rein. <br>Überall lächeln die Vanillekipferl.</p>
+          <div class="little-list"><span>Auf deinem Zettel</span><b id="intro-list">Äpfel. Milch. Wasser.</b><span>Und ganz bestimmt keine Kekse.</span></div>
+          <p id="round-info" class="round-info"></p><fieldset class="season-picker"><legend>Wann gehst einkaufen?</legend><div id="seasons"></div></fieldset>
+          <p class="season-copy" id="season-copy">Der ganz normale Wahnsinn.</p>
+          </div>
+          <div class="intro-actions">
+          <button class="primary" id="start">Wagerl schnappen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l3 12h11l3-9H6M9 20h.01M18 20h.01"/></svg></button>
+          <p class="best" id="best">Drei Packerl im Wagerl? Einkauf eskaliert.</p>
+          <button class="text-button" id="help">Wie geht des?</button>
+          <p class="legal"><a class="legal-link" href="impressum.html">Impressum &amp; Datenschutz</a></p>
+          </div>
+        </section>
+        <div class="scene-caption" aria-hidden="true"><span>♥</span> Die Kekse meinen’s nur gut.<br><b>Dein Einkaufszettel sieht das anders.</b></div>
+      </div>
+
+      <div id="modal" class="modal-layer" hidden>
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"></section>
+      </div>
+      <div id="mobile-controls" class="mobile-controls" hidden>
+        <div class="dpad" aria-label="Bewegen"><button data-dir="up" class="up" aria-label="Nach vorne gehen">▲</button><button data-dir="left" class="left" aria-label="Nach links gehen">◀</button><button data-dir="down" class="down" aria-label="Nach hinten gehen">▼</button><button data-dir="right" class="right" aria-label="Nach rechts gehen">▶</button></div>
+        <div class="mobile-actions"><button id="take" class="take" disabled>Einpacken</button><button class="sprint" id="sprint" aria-label="Schneller gehen, gedrückt halten">Flitzen!<span>Gedrückt halten</span></button></div>
+      </div>
+      <div class="loading" id="loading">Wagerl wird hergerichtet …</div>
+    </section>
+
+    <footer class="controls-bar">
+      <div class="keyboard-help"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Gehen</span><span>Maus: Umschauen</span><span><kbd>E</kbd> Mitnehmen · Klick: Zielen</span><span><kbd>Q</kbd> Finger weg!</span><span><kbd>Shift</kbd> Flitzen</span><span><kbd>P</kbd> Pause</span></div>
+      <p class="mobile-hint">Mit den Tasten unten durchs Kekschaos.</p>
+      <div class="footer-tools"><button id="view-toggle" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="view-label">Außenansicht</span><kbd>V</kbd></button><button id="map-toggle" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></svg>Ladenplan <kbd>M</kbd></button><button id="rules">Spielregeln</button><a class="legal-link" href="impressum.html">Impressum &amp; Datenschutz</a></div>
+    </footer>
+  </main>
+  <noscript>Für dieses kleine 3D-Spiel brauchst du JavaScript.</noscript>
+  <script src="vendor/three-r128.min.js"></script>
+  <script src="bundle.js"></script>
+</body>
+</html>

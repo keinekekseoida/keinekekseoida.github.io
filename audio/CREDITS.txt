@@ -1,0 +1,51 @@
+Keine Kekse, Oida! — Tonquellen
+
+Aktiver Mix: reale Wagenräder, Ladenatmosphäre, Verpackungen und Korbresonanz.
+Hintergrundmusik: drei eigene Instrumentalthemen in game/music.mjs.
+Weiche Tasten, gedämpfte Zupfklänge, warme Akkorde; 78 BPM. Wechsel nach acht
+Takten, Melodievariationen beim nächsten Durchlauf. Keine fremden Musikaufnahmen.
+Ladenatmosphäre um rund 4 dB abgesenkt; Atmosphäre und Musik ducken bei Sprache.
+Keine synthetischen Laufgeräusche oder Figurenlaute.
+Alle Aufnahmen sind lokal eingebettet; keine Netzverbindung beim Spielen.
+
+1. Shopping cart - wheels, slow speed.wav — SpliceSound
+https://freesound.org/people/SpliceSound/sounds/218329/
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+2. Shopping8.flac — Zabuhailo
+https://freesound.org/people/Zabuhailo/sounds/658415/
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Aufnahme eines Supermarkts mit Kassengeräuschen (Tascam DR-40, Omsk).
+Bearbeitung: 48-Sekunden-Ausschnitt, Filter, Pegelanpassung, Loop-Überblendung.
+Namensnennung auch im Spiel, der Videogalerie und im Videoabspann.
+
+3. metal crash reverberant rattle 1 — squarfington
+https://freesound.org/people/squarfington/sounds/815600/
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+Einkaufswagen mit Kontaktmikrofon, gekürzt als leise Korbresonanz.
+
+4. Plastic Grocery Bag Foley — UnplugTheFridge
+https://freesound.org/people/UnplugTheFridge/sounds/531073/
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+5. FOLEY_Putting groceries away_3.wav — WilliamJMeyer
+https://freesound.org/people/WilliamJMeyer/sounds/495909/
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Importiert wurden die öffentlich angebotenen MP3-Vorschauen dieser Aufnahmen,
+nicht die unveränderten WAV-/FLAC-Originaldownloads. Bearbeitung: kurze
+Ausschnitte, Filter, Pegel, Ein-/Ausblenden, 24 kHz PCM. Die Ausschnitte sind in
+excerpts.json und tools/build-audio.py dokumentiert. Die unveränderten
+heruntergeladenen MP3-Dateien liegen unter sources/.
+
+Dialoge: eigene österreichische Texte (dialogue-script.txt), KI-generierte
+Stimmen von ElevenLabs (Modell eleven_v3, language_code de, stability 0.5,
+similarity_boost 0.8; Tag [casual] bei q/r, [deadpan] bei p).
+Spielfigur (r, p): Markus, bVOjN7kZvgHpaTG6B3zK
+Kunden (q0, q2, q4): Chris, l4QW1L3S9K8vu4mB7I0i
+Kundinnen (q1, q3, q5): Alexandra, x5q1BXyLc7tegNqnOvnx
+Pausen gekürzt, gefiltert, Pegel angepasst. https://elevenlabs.io/
+
+Der Scanner-Beep ist ein kurzer eigener Sinuston in game/sounds.mjs.
+07007 shopping cart hit von Robinhood76 (CC BY-NC) wird NICHT verwendet.
+Die älteren prozeduralen Samples im Audioordner sind im aktuellen Mix unbenutzt.
